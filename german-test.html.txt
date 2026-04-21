@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>德语人格·终极乱斗 | 法庭式判决·12种德语生物</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #faf3e0;
+            background-image: radial-gradient(#e9ddc7 1px, transparent 1px);
+            background-size: 24px 24px;
+            font-family: 'Segoe UI', 'Comic Neue', 'Chalkboard SE', 'Kalam', monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .quiz-paper {
+            max-width: 750px;
+            width: 100%;
+            background: #fffef5;
+            border-radius: 48px 32px 64px 32px;
+            box-shadow: 18px 18px 30px rgba(0, 0, 0, 0.1), 0 0 0 8px #f5e7ce, 0 0 0 12px #d9c8ae;
+            overflow: hidden;
+        }
+
+        .graffiti-header {
+            background: #ffd966;
+            padding: 1.2rem 1.8rem;
+            border-bottom: 5px dashed #b97f2e;
+            text-align: center;
+        }
+
+        .graffiti-header h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #4a2a12;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .graffiti-header p {
+            font-family: monospace;
+            background: #fff0c8;
+            display: inline-block;
+            padding: 4px 14px;
+            border-radius: 60px;
+            margin-top: 10px;
+        }
+
+        .content {
+            padding: 2rem 1.8rem 1.8rem;
+        }
+
+        .progress-area {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 25px;
+            background: #ede3cf;
+            padding: 6px 15px;
+            border-radius: 60px;
+        }
+
+        .q-counter {
+            font-weight: bold;
+            background: white;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .question-text {
+            font-size: 1.65rem;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 28px;
+            color: #3a2a1f;
+            border-left: 8px solid #ffb347;
+            padding-left: 20px;
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .opt {
+            background: #fff6ea;
+            border: 2px solid #eedcb9;
+            border-radius: 60px;
+            padding: 12px 20px;
+            font-size: 1rem;
+            font-weight: 500;
+            font-family: inherit;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.15s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .opt:hover {
+            background: #ffe2b5;
+            border-color: #e09d32;
+            transform: scale(0.98);
+        }
+
+        .opt-letter {
+            background: #d9c191;
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .nav-btn {
+            background: #e9dbc7;
+            border: none;
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 10px 22px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .nav-btn.primary {
+            background: #ffa447;
+            color: white;
+            box-shadow: 0 3px 0 #b4621a;
+        }
+
+        .nav-btn.primary:active {
+            transform: translateY(2px);
+            box-shadow: none;
+        }
+
+        .result-area {
+            text-align: center;
+            animation: wobble 0.4s ease;
+        }
+
+        .result-creature {
+            font-size: 3rem;
+            background: #f2e2c9;
+            display: inline-block;
+            padding: 15px 30px;
+            border-radius: 100px;
+            margin: 15px 0;
+        }
+
+        .result-title {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #bc6f2c;
+            margin: 10px 0;
+        }
+
+        .result-desc {
+            background: #fef0e0;
+            padding: 20px;
+            border-radius: 32px;
+            margin: 20px 0;
+            text-align: left;
+            font-size: 1rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+
+        .restart {
+            background: #c0823a;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        @keyframes wobble {
+            0% { transform: translateY(10px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+
+        footer {
+            background: #f7edd9;
+            text-align: center;
+            font-size: 0.7rem;
+            padding: 12px;
+            color: #aa874b;
+            border-top: 2px dotted #e2cfaa;
+        }
+    </style>
+</head>
+<body>
+<div class="quiz-paper" id="quizRoot">
+    <div class="graffiti-header">
+        <h1>
+            <span>⚖️</span> 德语法庭·生物鉴定 <span>🐉</span>
+        </h1>
+        <p>⚡ 20道灵魂拷问 · 随机选项排列 · 测出你的真实德语物种 ⚡</p>
+    </div>
+    <div class="content" id="dynamicContent"></div>
+    <footer>
+        ✏️ 涂鸦测试 | 每次刷新选项顺序都会变 | 本判决为终审判决
+    </footer>
+</div>
+
+<script>
+    // ======================= 原始题库（完全按照用户提供的内容）=======================
+    const RAW_QUESTIONS = [
+        { text: "🇩🇪 德语“Guten Morgen”一般什么时候说？", options: [
+            { text: "下午", points: 1 }, { text: "晚上", points: 0 }, { text: "早上", points: 5 }, { text: "半夜突然醒来", points: 0 }
+        ]},
+        { text: "🍎 “苹果”的正确德语词性是？", options: [
+            { text: "der Apfel", points: 5 }, { text: "das Apfel", points: 0 }, { text: "die Apfel", points: 1 }, { text: "反正点餐能听懂就行", points: 2 }
+        ]},
+        { text: "🍺 在慕尼黑啤酒节，最合适的一句话是？", options: [
+            { text: "Ein Maß Bier, bitte!", points: 5 }, { text: "Water, please", points: 0 }, { text: "Prost!", points: 4 }, { text: "我酒精过敏谢谢", points: 0 }
+        ]},
+        { text: "🗣️ 如果你对别人说“Du bist eine Schnecke”，对方大概率会？", options: [
+            { text: "觉得你在骂他慢", points: 5 }, { text: "以为你在夸他可爱", points: 2 }, { text: "有点没听懂但先笑一下", points: 1 }, { text: "开始查你是不是在暗示什么", points: 0 }
+        ]},
+        { text: "📖 动词“sein”的 ich 形式是？", options: [
+            { text: "bin", points: 5 }, { text: "bist", points: 2 }, { text: "ist", points: 1 }, { text: "sind", points: 0 }
+        ]},
+        { text: "🥨 德国结面包一般叫？", options: [
+            { text: "Brezel", points: 5 }, { text: "Brötchen", points: 2 }, { text: "Laugenstange", points: 3 }, { text: "就那个拧来拧去的面包", points: 1 }
+        ]},
+        { text: "🤡 “Alles klar?” 比较自然的回复是？", options: [
+            { text: "Ja, danke, und dir?", points: 5 }, { text: "Klar doch", points: 3 }, { text: "Nein", points: 1 }, { text: "Alles klar, Herr Kommissar", points: 4 }
+        ]},
+        { text: "❓ “Donaudampfschifffahrtsgesellschaft” 是什么？", options: [
+            { text: "多瑙河蒸汽航运公司", points: 5 }, { text: "德语很长的词之一", points: 4 }, { text: "听起来像可以骂人但其实不是", points: 1 }, { text: "一种香肠", points: 0 }
+        ]},
+        { text: "🚦 柏林红绿灯小人叫？", options: [
+            { text: "Ampelmann", points: 5 }, { text: "Rotlichtzwerg", points: 1 }, { text: "Stopfmännchen", points: 0 }, { text: "就那个戴帽子的小人", points: 2 }
+        ]},
+        { text: "💻 哪个词可以表示“笔记本电脑”？", options: [
+            { text: "der Laptop", points: 3 }, { text: "der Rechner", points: 2 }, { text: "两个都可以，看语境", points: 5 }, { text: "Handy", points: 0 }
+        ]},
+        { text: "😂 “Das ist mir Wurst” 的意思更接近？", options: [
+            { text: "对我来说无所谓", points: 5 }, { text: "这是我的香肠", points: 1 }, { text: "我有点饿了", points: 2 }, { text: "你像香肠", points: 0 }
+        ]},
+        { text: "🏰 新天鹅堡在哪个州？", options: [
+            { text: "Bayern", points: 5 }, { text: "Baden-Württemberg", points: 1 }, { text: "Hessen", points: 0 }, { text: "Berlin", points: 0 }
+        ]},
+        { text: "💩 “Scheiße” 通常表达什么情绪？", options: [
+            { text: "生气/倒霉", points: 5 }, { text: "惊讶", points: 3 }, { text: "开心", points: 0 }, { text: "一种复杂的人生感悟", points: 1 }
+        ]},
+        { text: "🧀 德国人早餐比较常见的是？", options: [
+            { text: "Brötchen + Käse/Wurst", points: 5 }, { text: "Schokoladenpizza", points: 1 }, { text: "Reis", points: 0 }, { text: "随便吃点就去上班", points: 2 }
+        ]},
+        { text: "🎸 对着德国房东唱“99 Luftballons”，他可能会？", options: [
+            { text: "跟着一起唱", points: 5 }, { text: "有点懵但礼貌点头", points: 2 }, { text: "觉得你太吵了", points: 1 }, { text: "递给你一个气球", points: 3 }
+        ]},
+        { text: "🐕‍🦺 “Hund”的复数形式是？", options: [
+            { text: "Hunde", points: 5 }, { text: "Hundies", points: 2 }, { text: "Hünden", points: 1 }, { text: "Hunds", points: 0 }
+        ]},
+        { text: "🛸 外星人降落在德国，第一句话说什么比较合理？", options: [
+            { text: "Take me to your Döner", points: 5 }, { text: "Sprechen Sie Deutsch?", points: 4 }, { text: "Bier!", points: 3 }, { text: "Hilfe", points: 1 }
+        ]},
+        { text: "🎓 歌德学院主要是做什么的？", options: [
+            { text: "传播德语和文化", points: 5 }, { text: "魔法学校", points: 1 }, { text: "卖香肠", points: 0 }, { text: "听起来很像能学点东西的地方", points: 2 }
+        ]},
+        { text: "🤯 “weil” 引导的从句，动词通常放在哪？", options: [
+            { text: "句尾", points: 5 }, { text: "第二位", points: 1 }, { text: "第一位", points: 0 }, { text: "动词有时消失了", points: 2 }
+        ]},
+        { text: "🍻 如果德国人说“Du hast einen Vogel”，通常是？", options: [
+            { text: "你疯了", points: 5 }, { text: "你有一只鸟", points: 1 }, { text: "你是不是哪里不太对劲", points: 4 }, { text: "你养宠物吗", points: 0 }
+        ]}
+    ];
+
+    // ======================= 12个结果等级 + 专属解析（完全按用户提供文案）=======================
+    const RESULTS = [
+        { min: 0, max: 8, name: "🐌 一只迷路的蜗牛", 
+          desc: "哇哦，你连“Guten Tag”都说得像在问路欸，德语对你来说就像外星语！但不要怕哦，蜗牛也能爬到终点——只要你不缩回壳里。" },
+        { min: 9, max: 18, name: "🐹 仓鼠式初学者", 
+          desc: "你学会了“Hallo”和“Tschüss”，然后疯狂囤积单词，但一到用时就忘了。经审查，你确实背过单词。但它们已经在记忆中集体失联。\n本庭建议：不要再用“我学过”这种说法安慰自己了！" },
+        { min: 19, max: 28, name: "🐠 金鱼记忆体", 
+          desc: "哇，你真的一个德语单词都没留住吗？\n好厉害，这种“完全清空大脑”的执行力不是谁都有的。\n证据显示：你曾短暂记住德语词汇。\n但遗忘速度明显超过学习速度。" },
+        { min: 29, max: 38, name: "🐕 一只略通人性的狗", 
+          desc: "别人学德语：张口就是流利问候。\n你：只会“ja”和“Nein”。但至少你摇尾巴很积极，能用眼神点啤酒。继续学，下一站：会叼报纸的狗。" },
+        { min: 39, max: 48, name: "🌲 一棵有理想的树", 
+          desc: "你扎根在德语森林边缘，偶尔听懂几个词，风吹过时会说“Ja, genau”。离面包还有段距离，但光合作用吸收词汇的样子很迷人。" },
+        { min: 49, max: 58, name: "🥨 一个半生不熟的面包", 
+          desc: "你已经能点餐、骂人“Dummkopf”，但变位表常常烤糊。再发酵一下就是香喷喷的德国面包！记住：动词第二位，不是第二位就炸厨房。你现在属于“可以食用，但不建议细品”阶段。" },
+        { min: 59, max: 68, name: "📖 歌德家的远房亲戚", 
+          desc: "你认得大部分单词，甚至能跟德国人争论‘der, die, das’。虽然偶尔会被反问得脸红，但亲戚关系已经坐实。建议多吃黑森林蛋糕巩固地位。你觉得自己能考过B2吗？" },
+        { min: 69, max: 78, name: "🧙 德语魔法师", 
+          desc: "你说从句像拧麻花，可分动词被你玩得团团转。朋友怀疑你是德国间谍，因为你连“Rindfleischetikettierungsüberwachungsaufgabenübertragungsgesetz”都能念出前三个音节。" },
+        { min: 79, max: 84, name: "🏅 见习语神", 
+          desc: "你离大师只差一步！一三四格已经吓不到你，但偶尔还会被第二格置绊一跤。再练练，真正的桂冠就在眼前。" },
+        { min: 85, max: 92, name: "🏆 真正的德语大师", 
+          desc: "别人学德语：被四格、可分动词、长难句反复折磨。而你，能笑着看完一整页从句，还能精准吐槽语法的离谱，甚至能用德语讲出冷笑话。恭喜你！真正的德语大师！！！" },
+        { min: 93, max: 97, name: "🐉 神话级·德语龙", 
+          desc: "你的德语好到德国人问你“Wie bitte?”不是因为听不懂，而是被你震撼到结巴。你可以用德语录rap、写十四行诗，甚至能跟歌德隔空对骂。请收下膝盖和一根Brezel。你已经不在“学习者”范畴。语言在你身上呈现出个性化表现。\n本庭无法继续用“水平”解释你。" },
+        { min: 98, max: 100, name: "🌞 德语之神（超脱三界）", 
+          desc: "你就是杜登词典本人。德语对你来说是母语中的母语，你睡觉时都在给德国人纠正语法。小心，德福考试院正在通缉你！" }
+    ];
+
+    // 全局变量
+    let questions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    const dynamicDiv = document.getElementById('dynamicContent');
+
+    // 随机打乱数组
+    function shuffleArray(arr) {
+        for (let i = arr.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+        return arr;
+    }
+
+    // 初始化：复制原始题库，选项随机排序
+    function initQuestions() {
+        questions = RAW_QUESTIONS.map(q => ({
+            text: q.text,
+            options: shuffleArray([...q.options])
+        }));
+        userAnswers = new Array(questions.length).fill(null);
+    }
+
+    // 渲染当前题目
+    function renderQuestion() {
+        const q = questions[currentIndex];
+        const selectedPoints = userAnswers[currentIndex];
+        let optionsHtml = '';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.options.forEach((opt, idx) => {
+            const isSelected = (selectedPoints !== null && selectedPoints === opt.points);
+            const extraStyle = isSelected ? 'background: #ffd966; border-color: #c97e2a;' : '';
+            optionsHtml += `
+                <div class="opt" data-points="${opt.points}" style="${extraStyle}">
+                    <div class="opt-letter">${letters[idx]}</div>
+                    <div>${opt.text}</div>
+                </div>
+            `;
+        });
+
+        const total = questions.length;
+        const html = `
+            <div class="progress-area">
+                <span class="doodle">⚖️ 德语法庭</span>
+                <span class="q-counter">${currentIndex+1} / ${total}</span>
+            </div>
+            <div class="question-text">${q.text}</div>
+            <div class="options-grid" id="optionsGrid">
+                ${optionsHtml}
+            </div>
+            <div class="nav-row">
+                <button class="nav-btn" id="prevBtn" ${currentIndex === 0 ? 'disabled style="opacity:0.4"' : ''}>◀  zurück</button>
+                <button class="nav-btn primary" id="nextBtn">${currentIndex === total-1 ? '判决 ✨' : 'weiter ▶'}</button>
+            </div>
+        `;
+        dynamicDiv.innerHTML = html;
+
+        // 绑定选项点击
+        document.querySelectorAll('.opt').forEach(opt => {
+            opt.addEventListener('click', () => {
+                const points = parseInt(opt.dataset.points);
+                userAnswers[currentIndex] = points;
+                renderQuestion();
+            });
+        });
+
+        // 上一题
+        const prevBtn = document.getElementById('prevBtn');
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    renderQuestion();
+                }
+            });
+        }
+        // 下一题/提交
+        const nextBtn = document.getElementById('nextBtn');
+        nextBtn.addEventListener('click', () => {
+            if (userAnswers[currentIndex] === null) {
+                alert("🍻 请选择一个答案，随便蒙也比空着强～");
+                return;
+            }
+            if (currentIndex === questions.length - 1) {
+                showResult();
+            } else {
+                currentIndex++;
+                renderQuestion();
+            }
+        });
+    }
+
+    function showResult() {
+        let totalScore = 0;
+        for (let i = 0; i < userAnswers.length; i++) {
+            totalScore += userAnswers[i];
+        }
+        // 寻找匹配结果
+        let result = RESULTS[0];
+        for (let r of RESULTS) {
+            if (totalScore >= r.min && totalScore <= r.max) {
+                result = r;
+                break;
+            }
+        }
+
+        // 额外评语（保留原风格）
+        let extra = "";
+        if (totalScore <= 8) extra = "🐌 判决：暂缓执行德语学习义务，建议从零开始。";
+        else if (totalScore <= 18) extra = "🐹 本庭建议：不要再囤积单词了，请实际用一用。";
+        else if (totalScore <= 28) extra = "🐠 遗忘速度击败了99%的用户，恭喜？";
+        else if (totalScore <= 38) extra = "🐕 至少你还会摇尾巴，下一题可能就成精了。";
+        else if (totalScore <= 48) extra = "🌳 你已经开始光合作用，离开花不远了。";
+        else if (totalScore <= 58) extra = "🥖 烤到半熟，再热一下就能吃了。";
+        else if (totalScore <= 68) extra = "📖 亲戚你好，歌德家的大门为你敞开。";
+        else if (totalScore <= 78) extra = "🧙 魔法师，请赐我一句德语吧！";
+        else if (totalScore <= 84) extra = "🏅 见习语神，就差一次德国之旅。";
+        else if (totalScore <= 92) extra = "🏆 大师，请受本庭一拜！";
+        else if (totalScore <= 97) extra = "🐉 龙族成员，德语对你已是本能。";
+        else extra = "🌞 神！请放过德福考试院。";
+
+        const html = `
+            <div class="result-area">
+                <div class="result-creature">${result.name}</div>
+                <div class="result-title">⚖️ 最终判决 ⚖️</div>
+                <div class="result-desc">
+                    <strong>📊 总得分：${totalScore} / 100</strong><br><br>
+                    ${result.desc}<br><br>
+                    ✨ 本庭锐评：${extra}<br>
+                    🧠 改造建议：${totalScore < 59 ? '多听德国说唱，多吃德式香肠，语感自然来！' : '你已经超越凡人，可以尝试看原版《窃听风暴》无字幕，甚至写德语情书。'}
+                </div>
+                <button class="restart" id="restartBtn">🔄 重审 · 再测一次</button>
+            </div>
+        `;
+        dynamicDiv.innerHTML = html;
+        const restartBtn = document.getElementById('restartBtn');
+        if (restartBtn) {
+            restartBtn.addEventListener('click', () => {
+                initQuestions();
+                currentIndex = 0;
+                renderQuestion();
+            });
+        }
+    }
+
+    // 启动
+    initQuestions();
+    renderQuestion();
+</script>
+</body>
+</html>
